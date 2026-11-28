@@ -2,7 +2,7 @@ import os
 
 path=r"C:\Users\Lenovo\Desktop\project"
 data=os.listdir(path)
-mydic={}
+mydic={".py":[0,0,0,0]}
 for x in data:
     full = os.path.join(path, x)
     temp=x[-1:-4:-1]
@@ -19,7 +19,10 @@ for x in data:
             elif line.lstrip().startswith("#"):
                 count_nomeaning_lines+=1
         count_meaning_lines=count_lines-count_white_lines-count_nomeaning_lines
-        mydic[x]=[count_lines,count_white_lines,count_nomeaning_lines,count_meaning_lines]
+        mydic[".py"][0]+=count_lines
+        mydic[".py"][1]+=count_white_lines
+        mydic[".py"][2]+=count_nomeaning_lines
+        mydic[".py"][3]+=count_meaning_lines
         file.close()
 
 # 第 3.5 步：字典按扩展名累加 + 总计
