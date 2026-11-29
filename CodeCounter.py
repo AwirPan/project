@@ -1,29 +1,30 @@
 import os
-
+EXTENSIONS=[".py", ".md", ".txt", ".java", ".c", ".cpp", ".h", ".js", ".html", ".css"]
 path=r"C:\Users\Lenovo\Desktop\project"
 data=os.listdir(path)
-mydic={".py":[0,0,0,0]}
+mydic={}
 for x in data:
     full = os.path.join(path, x)
-    temp=x[-1:-4:-1]
-    if temp=="yp.":
-        file=open(full,"r",encoding="utf-8")
-        count_lines=0
-        count_white_lines=0
-        count_nomeaning_lines=0
-        count_meaning_lines=0
-        for line in file:
-            count_lines+=1
-            if line.strip()=="":
-                count_white_lines+=1
-            elif line.lstrip().startswith("#"):
-                count_nomeaning_lines+=1
-        count_meaning_lines=count_lines-count_white_lines-count_nomeaning_lines
-        mydic[".py"][0]+=count_lines
-        mydic[".py"][1]+=count_white_lines
-        mydic[".py"][2]+=count_nomeaning_lines
-        mydic[".py"][3]+=count_meaning_lines
-        file.close()
+    temp=os.path.splitext(x)[1]
+    if temp not in EXTENSIONS:
+        mydic[temp]=[0,0,0,0]
+    file=open(full,"r",encoding="utf-8")
+    count_lines=0
+    count_white_lines=0
+    count_nomeaning_lines=0
+    count_meaning_lines=0
+    for line in file:
+        count_lines+=1
+        if line.strip()=="":
+            count_white_lines+=1
+        elif line.lstrip().startswith("#"):
+            count_nomeaning_lines+=1
+    count_meaning_lines=count_lines-count_white_lines-count_nomeaning_lines
+    mydic[temp][0]+=count_lines
+    mydic[temp][1]+=count_white_lines
+    mydic[temp][2]+=count_nomeaning_lines
+    mydic[temp][3]+=count_meaning_lines
+    file.close()
 print(f".py文件的总行数为:{mydic['.py'][0]},空行数为:{mydic['.py'][1]},注释行数为:{mydic['.py'][2]},代码行数为:{mydic['.py'][3]}")
 
 # 第 4 步：按真实扩展名分组
