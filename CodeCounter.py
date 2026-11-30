@@ -1,7 +1,10 @@
 import os
+import argparse
 EXTENSIONS=[".py", ".md", ".txt", ".java", ".c", ".cpp", ".h", ".js", ".html", ".css"]
 EXCLUDE_DIRS=[".git",".venv", "venv", "__pycache__", "node_modules", ".idea"]
-path=r"C:\Users\Lenovo\Desktop\project"
+parser=argparse.ArgumentParser()
+parser.add_argument("root", nargs="?", default=".")
+path=parser.parse_args().root
 mydic={}
 for root, dirs, files in os.walk(path):
     dirs[:] = [d for d in dirs if d not in EXCLUDE_DIRS]
