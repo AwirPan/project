@@ -6,7 +6,7 @@ mydic={}
 for root, dirs, files in os.walk(path):
     dirs[:] = [d for d in dirs if d not in EXCLUDE_DIRS]
     for x in files:
-        full = os.path.join(path, x)
+        full = os.path.join(root, x)
         ext=os.path.splitext(x)[1]
         if ext not in EXTENSIONS:
             continue
