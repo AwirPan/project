@@ -6,3 +6,5 @@ for i in range(1,10):
         print(f"{j}*{i}={j*i}\t",end="")
         #输出
     print()
+mylist=[1,2,3,4,5]
+print(str(mylist))
