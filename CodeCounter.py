@@ -6,6 +6,8 @@ parser=argparse.ArgumentParser()
 parser.add_argument("root", nargs="?", default=".")
 path=parser.parse_args().root
 mydic={}
+print("-"*36)
+print(f"{'Ext':<7}{'Total':<7}{'Blank':<7}{'Comment':<9}{'Code':<6}")
 for root, dirs, files in os.walk(path):
     dirs[:] = [d for d in dirs if d not in EXCLUDE_DIRS]
     for x in files:
@@ -41,5 +43,6 @@ for x in mydic:
     sum_count_white_lines+=mydic[x][1]
     sum_count_nomeaning_lines+=mydic[x][2]
     sum_count_meaning_lines+=mydic[x][3]
-    print(f"{x}文件的总行数为:{mydic[x][0]},空行数为:{mydic[x][1]},注释行数为:{mydic[x][2]},代码行数为:{mydic[x][3]}")
-print(f"文件的总行数为:{sum_count_lines},空行数为:{sum_count_white_lines},注释行数为:{sum_count_nomeaning_lines},代码行数为:{sum_count_meaning_lines}")
+    print(f"{x:<7}{mydic[x][0]:<7}{mydic[x][1]:<7}{mydic[x][2]:<9}{mydic[x][3]:<6}")
+print("-"*36)
+print(f"{'TOTAL':<7}{sum_count_lines:<7}{sum_count_white_lines:<7}{sum_count_nomeaning_lines:<9}{sum_count_meaning_lines:<6}")
